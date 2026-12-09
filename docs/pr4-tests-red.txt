@@ -1,0 +1,97 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ai-project@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /workspace/scratch/ffdd5289e692/pr4-repo
+
+ ✓ tests/campaigns.test.ts (4 tests) 4ms
+ ❯ tests/db-campaigns.test.ts (5 tests | 5 failed) 1951ms
+   × Операції в локальному PostgreSQL (PGlite) > створена кампанія читається назад 8ms
+     → expected '' not to be '' // Object.is equality
+   × Операції в локальному PostgreSQL (PGlite) > видалена кампанія не знаходиться 2ms
+     → expected null not to be null
+   × Операції в локальному PostgreSQL (PGlite) > обов'язкова назва не приймає порожнє значення 5ms
+     → promise resolved "{ id: '', name: '   ', master: '' }" instead of rejecting
+   × Операції в локальному PostgreSQL (PGlite) > оновлення змінює назву кампанії 2ms
+     → expected null to match object { Object (name) }
+   × Операції в локальному PostgreSQL (PGlite) > персонаж, сесія і членство прив'язані до кампанії 2ms
+     → expected [] to deep equally contain { id: '', campaignId: '', …(2) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/db-campaigns.test.ts > Операції в локальному PostgreSQL (PGlite) > створена кампанія читається назад
+AssertionError: expected '' not to be '' // Object.is equality
+ ❯ tests/db-campaigns.test.ts:21:115
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/db-campaigns.test.ts > Операції в локальному PostgreSQL (PGlite) > видалена кампанія не знаходиться
+AssertionError: expected null not to be null
+ ❯ tests/db-campaigns.test.ts:22:123
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/db-campaigns.test.ts > Операції в локальному PostgreSQL (PGlite) > обов'язкова назва не приймає порожнє значення
+AssertionError: promise resolved "{ id: '', name: '   ', master: '' }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "id": "",
++   "master": "",
++   "name": "   ",
+  }
+
+ ❯ tests/db-campaigns.test.ts:23:97
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/db-campaigns.test.ts > Операції в локальному PostgreSQL (PGlite) > оновлення змінює назву кампанії
+AssertionError: expected null to match object { Object (name) }
+
+- Expected: 
+{
+  "name": "test-b177b4c6-3e3e-4c3c-bd8d-c5b484f4eb6e",
+}
+
++ Received: 
+null
+
+ ❯ tests/db-campaigns.test.ts:24:138
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/db-campaigns.test.ts > Операції в локальному PostgreSQL (PGlite) > персонаж, сесія і членство прив'язані до кампанії
+AssertionError: expected [] to deep equally contain { id: '', campaignId: '', …(2) }
+
+- Expected: 
+{
+  "campaignId": "",
+  "id": "",
+  "name": "Арен",
+  "owner": "",
+}
+
++ Received: 
+[]
+
+ ❯ tests/db-campaigns.test.ts:25:237
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 4 passed (9)
+   Start at  20:53:43
+   Duration  2.43s (transform 107ms, setup 0ms, collect 205ms, tests 1.95s, environment 0ms, prepare 181ms)
+
