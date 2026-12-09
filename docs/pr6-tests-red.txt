@@ -1,0 +1,198 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ai-project@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /workspace/scratch/ffdd5289e692/pr6-repo
+
+ ✓ tests/campaigns.test.ts (4 tests) 5ms
+stdout | tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T1/T2: creation and read-back 201/200
+A create 201, read 200
+
+stdout | tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T2: bypass empty form -> 400
+Direct form submission: 400
+
+stdout | tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T3/T5: B foreign campaign -> 404
+B foreign campaign: 404
+
+stdout | tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T3: direct SQL B returns zero rows
+B direct SELECT rows: 0
+
+ ✓ tests/actions-campaigns.test.ts (9 tests) 3946ms
+ ✓ tests/db-campaigns.test.ts (5 tests) 3857ms
+stdout | tests/ai-session.test.ts > PR06 — PostgreSQL + scripted provider, no network > T10 RLS: B cannot read or change A cache or campaign; no model call
+B: foreign campaign 404; cache 0; calls 0
+
+ ❯ tests/ai-session.test.ts (11 tests | 10 failed) 3969ms
+   × PR06 — PostgreSQL + scripted provider, no network > T1 D1–D6 invalid response: one retry then 503, no partial writes 14ms
+     → expected 400 to be 503 // Object.is equality
+   × PR06 — PostgreSQL + scripted provider, no network > T2 limit 0: 429, no provider call 7ms
+     → expected 201 to be 429 // Object.is equality
+   × PR06 — PostgreSQL + scripted provider, no network > T3 provider unavailable: 503 4ms
+     → expected 400 to be 503 // Object.is equality
+   × PR06 — PostgreSQL + scripted provider, no network > T4 injection / D4+: reject extra field or foreign campaign 4ms
+     → expected 201 to be 503 // Object.is equality
+   × PR06 — PostgreSQL + scripted provider, no network > T5 too long: 400 before provider call 5ms
+     → expected 201 to be 400 // Object.is equality
+   × PR06 — PostgreSQL + scripted provider, no network > T6 timeout: 503; bounded request 3ms
+     → expected 400 to be 503 // Object.is equality
+   × PR06 — PostgreSQL + scripted provider, no network > T7 no key: 503; no provider call 2ms
+     → expected 400 to be 503 // Object.is equality
+   × PR06 — PostgreSQL + scripted provider, no network > T8 valid reply, normalized cache, successful 6 requests 14ms
+     → expected [ { …(2) }, { …(2) }, { …(2) }, …(3) ] to have a length of 3 but got 6
+   × PR06 — PostgreSQL + scripted provider, no network > T9 rate boundary: 3 allowed, fourth 429 7ms
+     → expected 201 to be 429 // Object.is equality
+   ✓ PR06 — PostgreSQL + scripted provider, no network > T10 RLS: B cannot read or change A cache or campaign; no model call 10ms
+   × PR06 — PostgreSQL + scripted provider, no network > T11 invalid first, valid retry; exact JSON schema and separate user 3ms
+     → expected 400 to be 201 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/ai-session.test.ts > PR06 — PostgreSQL + scripted provider, no network > T1 D1–D6 invalid response: one retry then 503, no partial writes
+AssertionError: expected 400 to be 503 // Object.is equality
+
+- Expected
++ Received
+
+- 503
++ 400
+
+ ❯ tests/ai-session.test.ts:41:165
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/ai-session.test.ts > PR06 — PostgreSQL + scripted provider, no network > T2 limit 0: 429, no provider call
+AssertionError: expected 201 to be 429 // Object.is equality
+
+- Expected
++ Received
+
+- 429
++ 201
+
+ ❯ tests/ai-session.test.ts:42:140
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/ai-session.test.ts > PR06 — PostgreSQL + scripted provider, no network > T3 provider unavailable: 503
+AssertionError: expected 400 to be 503 // Object.is equality
+
+- Expected
++ Received
+
+- 503
++ 400
+
+ ❯ tests/ai-session.test.ts:43:96
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/ai-session.test.ts > PR06 — PostgreSQL + scripted provider, no network > T4 injection / D4+: reject extra field or foreign campaign
+AssertionError: expected 201 to be 503 // Object.is equality
+
+- Expected
++ Received
+
+- 503
++ 201
+
+ ❯ tests/ai-session.test.ts:44:215
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/ai-session.test.ts > PR06 — PostgreSQL + scripted provider, no network > T5 too long: 400 before provider call
+AssertionError: expected 201 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 201
+
+ ❯ tests/ai-session.test.ts:45:119
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/ai-session.test.ts > PR06 — PostgreSQL + scripted provider, no network > T6 timeout: 503; bounded request
+AssertionError: expected 400 to be 503 // Object.is equality
+
+- Expected
++ Received
+
+- 503
++ 400
+
+ ❯ tests/ai-session.test.ts:46:103
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/ai-session.test.ts > PR06 — PostgreSQL + scripted provider, no network > T7 no key: 503; no provider call
+AssertionError: expected 400 to be 503 // Object.is equality
+
+- Expected
++ Received
+
+- 503
++ 400
+
+ ❯ tests/ai-session.test.ts:47:95
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/ai-session.test.ts > PR06 — PostgreSQL + scripted provider, no network > T8 valid reply, normalized cache, successful 6 requests
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(3) ] to have a length of 3 but got 6
+
+- Expected
++ Received
+
+- 3
++ 6
+
+ ❯ tests/ai-session.test.ts:48:227
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/ai-session.test.ts > PR06 — PostgreSQL + scripted provider, no network > T9 rate boundary: 3 allowed, fourth 429
+AssertionError: expected 201 to be 429 // Object.is equality
+
+- Expected
++ Received
+
+- 429
++ 201
+
+ ❯ tests/ai-session.test.ts:49:226
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/ai-session.test.ts > PR06 — PostgreSQL + scripted provider, no network > T11 invalid first, valid retry; exact JSON schema and separate user
+AssertionError: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ tests/ai-session.test.ts:51:156
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  10 failed | 19 passed (29)
+   Start at  21:14:28
+   Duration  4.60s (transform 375ms, setup 0ms, collect 753ms, tests 11.78s, environment 1ms, prepare 402ms)
+
+EXIT=1
