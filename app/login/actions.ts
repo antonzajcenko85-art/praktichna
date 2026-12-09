@@ -5,10 +5,7 @@ import type { ActionResult } from "@/lib/action-result";
 import { db } from "@/lib/data/db/client";
 
 // Куди повернутися після входу: лише сторінка цього ж застосунку.
-function nextPath(value: FormDataEntryValue | null): string {
-  const path = String(value ?? "/");
-  return path.startsWith("/") && !path.startsWith("//") && !path.includes("\\") ? path : "/";
-}
+import { safeReturnPath } from "@/lib/validation/redirect";
 
 export async function signInAction(_previous: ActionResult | null, formData: FormData): Promise<ActionResult> {
   const email = String(formData.get("email") ?? "").trim();
@@ -17,7 +14,7 @@ export async function signInAction(_previous: ActionResult | null, formData: For
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return {status: 403, message:"Supabase не налаштовано."};
   const { error } = await db().auth.signInWithPassword({ email, password });
   if (error) return { status: 401, message: "Неправильна пошта або пароль." };
-  redirect(nextPath(formData.get("next")));
+  redirect(safeReturnPath(formData.get("next")));
 }
 
 export async function signUpAction(_previous: ActionResult | null, formData: FormData): Promise<ActionResult> {
@@ -38,8 +35,7 @@ export async function signUpAction(_previous: ActionResult | null, formData: For
     options: { data: { full_name: fullName } },
   });
   if (error) {
-    const taken = error.code === "user_already_exists";
-    return { status: 400, message: taken ? "Ця пошта вже зареєстрована." : `Реєстрація не вдалася: ${error.message}` };
+    return { status: 400, message: "Реєстрація не вдалася. Перевірте дані або спробуйте пізніше." };
   }
   if (!data.session) {
     return {
@@ -47,7 +43,7 @@ export async function signUpAction(_previous: ActionResult | null, formData: For
       message: "Акаунт створено, але вхід не виконано: у проєкті Supabase увімкнено підтвердження пошти.",
     };
   }
-  redirect(nextPath(formData.get("next")));
+  redirect(safeReturnPath(formData.get("next")));
 }
 
 export async function signOutAction(): Promise<void> {
