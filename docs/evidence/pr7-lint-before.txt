@@ -1,0 +1,28 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ai-project@0.7.0 lint
+> eslint .
+
+
+/workspace/scratch/ffdd5289e692/pr7-repo/app/campaigns/[id]/characters/error.tsx
+  2:265  error  Do not use an `<a>` element to navigate to `/`. Use `<Link />` from `next/link` instead. See: https://nextjs.org/docs/messages/no-html-link-for-pages  @next/next/no-html-link-for-pages
+
+/workspace/scratch/ffdd5289e692/pr7-repo/app/campaigns/[id]/sessions/error.tsx
+  2:265  error  Do not use an `<a>` element to navigate to `/`. Use `<Link />` from `next/link` instead. See: https://nextjs.org/docs/messages/no-html-link-for-pages  @next/next/no-html-link-for-pages
+
+/workspace/scratch/ffdd5289e692/pr7-repo/app/campaigns/[id]/sessions/moderation-actions.ts
+  9:65  warning  '_' is defined but never used      @typescript-eslint/no-unused-vars
+  9:85  warning  '_form' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/ffdd5289e692/pr7-repo/app/error.tsx
+  2:265  error  Do not use an `<a>` element to navigate to `/`. Use `<Link />` from `next/link` instead. See: https://nextjs.org/docs/messages/no-html-link-for-pages  @next/next/no-html-link-for-pages
+
+/workspace/scratch/ffdd5289e692/pr7-repo/eslint.config.mjs
+  3:1  warning  Assign array to a variable before exporting as module default  import/no-anonymous-default-export
+
+/workspace/scratch/ffdd5289e692/pr7-repo/tests/ai-session.test.ts
+  4:9   warning  'createRecord' is defined but never used  @typescript-eslint/no-unused-vars
+  4:22  warning  'readCampaign' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 8 problems (3 errors, 5 warnings)
+

@@ -1,7 +1,7 @@
 import {beforeAll,afterAll,beforeEach,describe,it,expect,vi} from "vitest";
 import {PGlite} from "@electric-sql/pglite";
 import {readFileSync} from "node:fs";
-import {createRecord,readCampaign,type Actor} from "../lib/server/endpoints";
+import {type Actor} from "../lib/server/endpoints";
 import type {Gateway,Row} from "../lib/data/db/gateway";
 const pg=new PGlite();
 const uA="aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",uB="bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";

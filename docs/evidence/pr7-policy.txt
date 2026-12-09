@@ -1,0 +1,391 @@
+{
+  "tables": [
+    {
+      "name": "ai_cache",
+      "rls": true,
+      "anon_select": false
+    },
+    {
+      "name": "ai_calls",
+      "rls": true,
+      "anon_select": false
+    },
+    {
+      "name": "campaign_members",
+      "rls": true,
+      "anon_select": false
+    },
+    {
+      "name": "campaigns",
+      "rls": true,
+      "anon_select": false
+    },
+    {
+      "name": "characters",
+      "rls": true,
+      "anon_select": false
+    },
+    {
+      "name": "profiles",
+      "rls": true,
+      "anon_select": false
+    },
+    {
+      "name": "session_reports",
+      "rls": true,
+      "anon_select": false
+    },
+    {
+      "name": "sessions",
+      "rls": true,
+      "anon_select": false
+    }
+  ],
+  "policies": [
+    {
+      "tablename": "ai_cache",
+      "policyname": "ai_cache_delete",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "DELETE",
+      "qual": "(owner = auth.uid())",
+      "with_check": null
+    },
+    {
+      "tablename": "ai_cache",
+      "policyname": "ai_cache_insert",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "((owner = auth.uid()) AND (expires_at <= (now() + '24:00:00'::interval)))"
+    },
+    {
+      "tablename": "ai_cache",
+      "policyname": "ai_cache_read",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "SELECT",
+      "qual": "(owner = auth.uid())",
+      "with_check": null
+    },
+    {
+      "tablename": "ai_cache",
+      "policyname": "ai_cache_update",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "UPDATE",
+      "qual": "(owner = auth.uid())",
+      "with_check": "((owner = auth.uid()) AND (expires_at <= (now() + '24:00:00'::interval)))"
+    },
+    {
+      "tablename": "ai_calls",
+      "policyname": "ai_calls_read",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "SELECT",
+      "qual": "(owner = auth.uid())",
+      "with_check": null
+    },
+    {
+      "tablename": "campaign_members",
+      "policyname": "members_delete",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "DELETE",
+      "qual": "pr5_is_master(campaign_id)",
+      "with_check": null
+    },
+    {
+      "tablename": "campaign_members",
+      "policyname": "members_insert",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "pr5_is_master(campaign_id)"
+    },
+    {
+      "tablename": "campaign_members",
+      "policyname": "members_read",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "SELECT",
+      "qual": "pr5_can_read(campaign_id)",
+      "with_check": null
+    },
+    {
+      "tablename": "campaigns",
+      "policyname": "campaigns_delete",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "DELETE",
+      "qual": "pr5_is_master(id)",
+      "with_check": null
+    },
+    {
+      "tablename": "campaigns",
+      "policyname": "campaigns_insert",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(master_id = pr5_profile_id())"
+    },
+    {
+      "tablename": "campaigns",
+      "policyname": "campaigns_read",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "SELECT",
+      "qual": "((master_id = pr5_profile_id()) OR pr5_can_read(id))",
+      "with_check": null
+    },
+    {
+      "tablename": "campaigns",
+      "policyname": "campaigns_update",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "UPDATE",
+      "qual": "pr5_is_master(id)",
+      "with_check": "(master_id = pr5_profile_id())"
+    },
+    {
+      "tablename": "characters",
+      "policyname": "characters_delete",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "DELETE",
+      "qual": "(pr5_can_read(campaign_id) AND ((owner_id = pr5_profile_id()) OR pr5_is_master(campaign_id)))",
+      "with_check": null
+    },
+    {
+      "tablename": "characters",
+      "policyname": "characters_insert",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(pr5_can_read(campaign_id) AND (owner_id = pr5_profile_id()))"
+    },
+    {
+      "tablename": "characters",
+      "policyname": "characters_read",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "SELECT",
+      "qual": "pr5_can_read(campaign_id)",
+      "with_check": null
+    },
+    {
+      "tablename": "characters",
+      "policyname": "characters_update",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "UPDATE",
+      "qual": "(pr5_can_read(campaign_id) AND (owner_id = pr5_profile_id()))",
+      "with_check": "(pr5_can_read(campaign_id) AND (owner_id = pr5_profile_id()))"
+    },
+    {
+      "tablename": "profiles",
+      "policyname": "profiles_insert",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(user_id = auth.uid())"
+    },
+    {
+      "tablename": "profiles",
+      "policyname": "profiles_read",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "SELECT",
+      "qual": "((user_id = auth.uid()) OR pr5_can_see_profile(id))",
+      "with_check": null
+    },
+    {
+      "tablename": "profiles",
+      "policyname": "profiles_update",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "UPDATE",
+      "qual": "(user_id = auth.uid())",
+      "with_check": "(user_id = auth.uid())"
+    },
+    {
+      "tablename": "session_reports",
+      "policyname": "reports_insert",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "((reporter_id = pr5_profile_id()) AND (status = 'open'::text) AND (EXISTS ( SELECT 1\n   FROM sessions s\n  WHERE ((s.id = session_reports.session_id) AND pr5_can_read(s.campaign_id)))))"
+    },
+    {
+      "tablename": "session_reports",
+      "policyname": "reports_read",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM sessions s\n  WHERE ((s.id = session_reports.session_id) AND pr5_can_read(s.campaign_id) AND ((session_reports.reporter_id = pr5_profile_id()) OR pr5_is_master(s.campaign_id)))))",
+      "with_check": null
+    },
+    {
+      "tablename": "session_reports",
+      "policyname": "reports_resolve",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "UPDATE",
+      "qual": "((status = 'open'::text) AND (EXISTS ( SELECT 1\n   FROM sessions s\n  WHERE ((s.id = session_reports.session_id) AND pr5_is_master(s.campaign_id)))))",
+      "with_check": "((status = 'resolved'::text) AND (EXISTS ( SELECT 1\n   FROM sessions s\n  WHERE ((s.id = session_reports.session_id) AND pr5_is_master(s.campaign_id)))))"
+    },
+    {
+      "tablename": "sessions",
+      "policyname": "sessions_delete",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "DELETE",
+      "qual": "pr5_is_master(campaign_id)",
+      "with_check": null
+    },
+    {
+      "tablename": "sessions",
+      "policyname": "sessions_insert",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "pr5_is_master(campaign_id)"
+    },
+    {
+      "tablename": "sessions",
+      "policyname": "sessions_read",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "SELECT",
+      "qual": "pr5_can_read(campaign_id)",
+      "with_check": null
+    },
+    {
+      "tablename": "sessions",
+      "policyname": "sessions_update",
+      "roles": [
+        "authenticated"
+      ],
+      "cmd": "UPDATE",
+      "qual": "pr5_is_master(campaign_id)",
+      "with_check": "pr5_is_master(campaign_id)"
+    }
+  ],
+  "functions": [
+    {
+      "proname": "ai_app_calls_today",
+      "proconfig": [
+        "search_path=public, pg_catalog"
+      ],
+      "anon_execute": false
+    },
+    {
+      "proname": "ai_cache_hit",
+      "proconfig": [
+        "search_path=public, pg_catalog"
+      ],
+      "anon_execute": false
+    },
+    {
+      "proname": "ai_reserve_call",
+      "proconfig": [
+        "search_path=public, pg_catalog"
+      ],
+      "anon_execute": false
+    },
+    {
+      "proname": "pr5_can_read",
+      "proconfig": [
+        "search_path=public, pg_catalog"
+      ],
+      "anon_execute": false
+    },
+    {
+      "proname": "pr5_can_see_profile",
+      "proconfig": [
+        "search_path=public, pg_catalog"
+      ],
+      "anon_execute": false
+    },
+    {
+      "proname": "pr5_is_master",
+      "proconfig": [
+        "search_path=public, pg_catalog"
+      ],
+      "anon_execute": false
+    },
+    {
+      "proname": "pr5_profile_id",
+      "proconfig": [
+        "search_path=public, pg_catalog"
+      ],
+      "anon_execute": false
+    }
+  ],
+  "anon": [
+    {
+      "table": "ai_cache",
+      "result": "permission denied for table ai_cache"
+    },
+    {
+      "table": "ai_calls",
+      "result": "permission denied for table ai_calls"
+    },
+    {
+      "table": "campaign_members",
+      "result": "permission denied for table campaign_members"
+    },
+    {
+      "table": "campaigns",
+      "result": "permission denied for table campaigns"
+    },
+    {
+      "table": "characters",
+      "result": "permission denied for table characters"
+    },
+    {
+      "table": "profiles",
+      "result": "permission denied for table profiles"
+    },
+    {
+      "table": "session_reports",
+      "result": "permission denied for table session_reports"
+    },
+    {
+      "table": "sessions",
+      "result": "permission denied for table sessions"
+    }
+  ]
+}

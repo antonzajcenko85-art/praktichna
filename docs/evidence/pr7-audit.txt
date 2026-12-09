@@ -1,0 +1,13 @@
+before {'info': 0, 'low': 0, 'moderate': 1, 'high': 0, 'critical': 3, 'total': 4}
+  @vitest/mocker: moderate; fix={'name': 'vitest', 'version': '3.2.7', 'isSemVerMajor': False}
+  next: critical; fix={'name': 'next', 'version': '16.5.1', 'isSemVerMajor': False}
+  tinypool: critical; fix={'name': 'vitest', 'version': '3.2.7', 'isSemVerMajor': False}
+  vitest: critical; fix={'name': 'vitest', 'version': '3.2.7', 'isSemVerMajor': False}
+prod {'info': 0, 'low': 0, 'moderate': 0, 'high': 0, 'critical': 1, 'total': 1}
+  next: critical; fix={'name': 'next', 'version': '16.5.1', 'isSemVerMajor': False}
+after {'info': 0, 'low': 0, 'moderate': 1, 'high': 0, 'critical': 2, 'total': 3}
+  @vitest/mocker: moderate; fix={'name': 'vitest', 'version': '5.1.2', 'isSemVerMajor': True}
+  tinypool: critical; fix={'name': 'vitest', 'version': '5.1.2', 'isSemVerMajor': True}
+  vitest: critical; fix={'name': 'vitest', 'version': '5.1.2', 'isSemVerMajor': True}
+prod-after {'info': 0, 'low': 0, 'moderate': 0, 'high': 0, 'critical': 0, 'total': 0}
+final {'info': 0, 'low': 0, 'moderate': 0, 'high': 0, 'critical': 0, 'total': 0}
