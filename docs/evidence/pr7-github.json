@@ -1,0 +1,79 @@
+{
+  "release": "https://github.com/antonzajcenko85-art/praktichna/pull/1",
+  "barrier": "https://github.com/antonzajcenko85-art/praktichna/pull/2",
+  "merge": {
+    "sha": "7805c2cc1988a231f85b13b8f2051b9461283ca0",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  },
+  "workflowJobs": [
+    {
+      "run": 48409378409,
+      "jobs": [
+        {
+          "id": 148680421051,
+          "name": "test",
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "id": 148680421438,
+          "name": "secrets",
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "id": 148680421521,
+          "name": "lint",
+          "conclusion": "success",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "run": 48409378510,
+      "jobs": [
+        {
+          "id": 148680420410,
+          "name": "analyze",
+          "conclusion": "success",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "run": 48409431068,
+      "jobs": [
+        {
+          "id": 148680615018,
+          "name": "lint",
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "id": 148680615734,
+          "name": "secrets",
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "id": 148680615780,
+          "name": "test",
+          "conclusion": "failure",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "run": 48409431063,
+      "jobs": [
+        {
+          "id": 148680615760,
+          "name": "analyze",
+          "conclusion": "success",
+          "status": "completed"
+        }
+      ]
+    }
+  ]
+}

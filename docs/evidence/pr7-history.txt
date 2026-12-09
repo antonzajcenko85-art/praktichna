@@ -1,0 +1,7 @@
+History matching commits:
+Count: 0
+Environment paths excluding template:
+Public names in app/lib:
+NEXT_PUBLIC_SUPABASE_ANON_KEY
+NEXT_PUBLIC_SUPABASE_URL
+Browser bundled server variable names:
