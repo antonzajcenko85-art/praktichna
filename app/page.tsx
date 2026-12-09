@@ -1,0 +1,5 @@
+import Link from "next/link";
+import {revalidatePath} from "next/cache";
+import {createCampaign,listCampaigns} from "@/lib/data/campaigns";
+async function add(form:FormData){"use server";await createCampaign(String(form.get("name")??""));revalidatePath("/")}
+export default async function Page(){const items=await listCampaigns();return <main><div className="eyebrow">ПРИГОДИ / КАМПАНІЇ</div><h1>Кампанії</h1><p className="subtitle">Створіть кампанію та відкрийте її персонажів або історію сесій.</p><section className="panel"><h2>Нова кампанія</h2><form action={add}><label>Назва кампанії<input name="name" required placeholder="Назва пригоди"/></label><button>Додати кампанію</button></form></section>{items.length===0?<div className="panel status"><h2>Кампаній ще немає</h2><p>Створіть першу кампанію у формі вище.</p></div>:items.map(item=><article className="record" key={item.id}><small>МАЙСТЕР · {item.master}</small><h2>{item.name}</h2><div className="links"><Link href={'/campaigns/'+item.id+'/characters'}>Персонажі</Link><Link href={'/campaigns/'+item.id+'/sessions'}>Історія сесій</Link></div></article>)}</main>}
