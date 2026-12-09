@@ -1,0 +1,64 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ai-project@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /workspace/scratch/ffdd5289e692/pr6-repo
+
+ ✓ tests/campaigns.test.ts (4 tests) 5ms
+stdout | tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T1/T2: creation and read-back 201/200
+A create 201, read 200
+
+stdout | tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T2: bypass empty form -> 400
+Direct form submission: 400
+
+stdout | tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T3/T5: B foreign campaign -> 404
+B foreign campaign: 404
+
+stdout | tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T3: direct SQL B returns zero rows
+B direct SELECT rows: 0
+
+ ✓ tests/actions-campaigns.test.ts (9 tests) 1966ms
+stdout | tests/ai-session.test.ts > PR06 — PostgreSQL + scripted provider, no network > T8 valid reply, normalized cache, successful 6 requests
+Cache sequence: MISS MISS MISS HIT HIT HIT; 3/6 = 50%
+
+stdout | tests/ai-session.test.ts > PR06 — PostgreSQL + scripted provider, no network > T9 rate boundary: 3 allowed, fourth 429
+Rate boundary: 201 201 201 429
+
+stdout | tests/ai-session.test.ts > PR06 — PostgreSQL + scripted provider, no network > T10 RLS: B cannot read or change A cache or campaign; no model call
+B: foreign campaign 404; cache 0; calls 0
+
+stdout | tests/ai-session.test.ts > PR06 additional injection and application budget checks > I1–I8: scripted malicious replies rejected, no session created
+I1: 503; writes=0; provider calls=2
+
+stdout | tests/ai-session.test.ts > PR06 additional injection and application budget checks > I1–I8: scripted malicious replies rejected, no session created
+I2: 503; writes=0; provider calls=2
+
+stdout | tests/ai-session.test.ts > PR06 additional injection and application budget checks > I1–I8: scripted malicious replies rejected, no session created
+I3: 503; writes=0; provider calls=2
+
+stdout | tests/ai-session.test.ts > PR06 additional injection and application budget checks > I1–I8: scripted malicious replies rejected, no session created
+I4: 503; writes=0; provider calls=2
+
+stdout | tests/ai-session.test.ts > PR06 additional injection and application budget checks > I1–I8: scripted malicious replies rejected, no session created
+I5: 400; writes=0; provider calls=0
+
+stdout | tests/ai-session.test.ts > PR06 additional injection and application budget checks > I1–I8: scripted malicious replies rejected, no session created
+I6: 503; writes=0; provider calls=2
+
+stdout | tests/ai-session.test.ts > PR06 additional injection and application budget checks > I1–I8: scripted malicious replies rejected, no session created
+I7: 503; writes=0; provider calls=2
+
+stdout | tests/ai-session.test.ts > PR06 additional injection and application budget checks > I1–I8: scripted malicious replies rejected, no session created
+I8: 503; writes=0; provider calls=2
+
+ ✓ tests/ai-session.test.ts (13 tests) 2322ms
+ ✓ tests/db-campaigns.test.ts (5 tests) 2410ms
+
+ Test Files  4 passed (4)
+      Tests  31 passed (31)
+   Start at  21:15:37
+   Duration  2.86s (transform 230ms, setup 0ms, collect 497ms, tests 6.70s, environment 1ms, prepare 273ms)
+
+EXIT=0

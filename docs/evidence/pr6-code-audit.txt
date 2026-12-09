@@ -1,0 +1,6 @@
+
+RPC calls (fixed names and parameters):
+6: async reserve(user_limit,app_limit){const {data,error}=await s.rpc("ai_reserve_call",{user_limit,app_limit});if(error)throw Error("AI budget unavailable");return data===true},
+9: async hit(){const {error}=await s.rpc("ai_cache_hit");if(error)throw Error("AI cache log unavailable")}
+
+Secret pattern matches in tracked Git history: 0

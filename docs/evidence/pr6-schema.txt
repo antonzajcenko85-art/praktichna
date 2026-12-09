@@ -1,0 +1,15 @@
+Applied 20261209205200_create_schema.sql
+Applied 20261209205300_add_campaigns_description.sql
+Applied 20261209210500_access_by_user.sql
+Applied 20261209210600_add_realtime_sessions.sql
+Applied 20261209211500_ai_guard.sql
+ai_cache | ai_cache_delete | DELETE
+ai_cache | ai_cache_insert | INSERT
+ai_cache | ai_cache_read | SELECT
+ai_cache | ai_cache_update | UPDATE
+ai_calls | ai_calls_read | SELECT
+Policies: 5
+[
+  { relname: 'ai_cache', relrowsecurity: true },
+  { relname: 'ai_calls', relrowsecurity: true }
+]
