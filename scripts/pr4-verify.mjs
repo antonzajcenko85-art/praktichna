@@ -1,0 +1,25 @@
+import { PGlite } from "@electric-sql/pglite";
+import { readFileSync,writeFileSync } from "node:fs";
+const first="20261209205200_create_schema.sql",second="20261209205300_add_campaigns_description.sql";
+const read=(f)=>readFileSync("supabase/migrations/"+f,"utf8");
+async function init(){const p=new PGlite();await p.exec("create role anon;create role authenticated;");return p}
+const q=async(p,s,args=[]) => (await p.query(s,args)).rows;
+const p=await init(); await p.exec(read(first));
+const policies=await q(p,"select c.relname as table_name,c.relrowsecurity as rls,p.policyname, array_to_string(p.roles, ', ') as roles from pg_class c join pg_namespace n on n.oid=c.relnamespace join pg_policies p on p.tablename=c.relname and p.schemaname=n.nspname where n.nspname='public' order by c.relname");
+if(policies.length!==5||policies.some(x=>!x.rls||x.policyname!=="pr4_temp_all"))throw Error("policy check failed");
+await p.exec("set role anon");
+let [master]=await q(p,"insert into profiles(full_name) values ('Demo master') returning id");
+for(const name of ["Silver Forest","Midnight Keep","Crystal Road"])await q(p,"insert into campaigns(name,master_id) values ($1,$2)",[name,master.id]);
+const before=await q(p,"select id,name,master_id from campaigns order by name");
+await p.exec("reset role"); await p.exec(read(second));
+await p.exec("set role anon");
+const after=await q(p,"select id,name,master_id,description from campaigns order by name");
+if(before.length!==3||after.length!==3||after.some((r,i)=>r.id!==before[i].id||r.name!==before[i].name||r.master_id!==before[i].master_id||r.description!==null))throw Error("data retention failed");
+await p.close();
+const clean=await init();await clean.exec(read(first));await clean.exec(read(second));const tables=await q(clean,"select tablename from pg_tables where schemaname='public' order by tablename");const count=await q(clean,"select count(*)::int as count from campaigns");if(tables.length!==5||count[0].count!==0)throw Error("fresh migration failure");await clean.close();
+writeFileSync("docs/pr4-evidence.json",JSON.stringify({policies,before,after,tables,count},null,2));
+console.log("Local PostgreSQL (PGlite); not remote Supabase");
+console.log("Applying "+first+" — OK (5 tables, 5 RLS policies)");
+console.log("Applying "+second+" — OK (three rows retained, description=NULL)");
+console.log("Fresh database: both migrations applied successfully; 5 tables; campaigns count=0");
+console.table(policies);console.table(before);console.table(after);

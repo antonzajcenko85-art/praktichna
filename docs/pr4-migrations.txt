@@ -1,0 +1,27 @@
+Local PostgreSQL (PGlite); not remote Supabase
+Applying 20261209205200_create_schema.sql — OK (5 tables, 5 RLS policies)
+Applying 20261209205300_add_campaigns_description.sql — OK (three rows retained, description=NULL)
+Fresh database: both migrations applied successfully; 5 tables; campaigns count=0
+┌─────────┬────────────────────┬──────┬────────────────┬───────────────────────┐
+│ (index) │ table_name         │ rls  │ policyname     │ roles                 │
+├─────────┼────────────────────┼──────┼────────────────┼───────────────────────┤
+│ 0       │ 'campaign_members' │ true │ 'pr4_temp_all' │ 'anon, authenticated' │
+│ 1       │ 'campaigns'        │ true │ 'pr4_temp_all' │ 'anon, authenticated' │
+│ 2       │ 'characters'       │ true │ 'pr4_temp_all' │ 'anon, authenticated' │
+│ 3       │ 'profiles'         │ true │ 'pr4_temp_all' │ 'anon, authenticated' │
+│ 4       │ 'sessions'         │ true │ 'pr4_temp_all' │ 'anon, authenticated' │
+└─────────┴────────────────────┴──────┴────────────────┴───────────────────────┘
+┌─────────┬────────────────────────────────────────┬─────────────────┬────────────────────────────────────────┐
+│ (index) │ id                                     │ name            │ master_id                              │
+├─────────┼────────────────────────────────────────┼─────────────────┼────────────────────────────────────────┤
+│ 0       │ '3add968e-0215-4964-a3c4-792bb430ac64' │ 'Crystal Road'  │ '6b869d41-6556-4314-b347-cb8f77438374' │
+│ 1       │ 'bbe0adce-86db-4182-8da1-3d78aa0028d5' │ 'Midnight Keep' │ '6b869d41-6556-4314-b347-cb8f77438374' │
+│ 2       │ 'dd6a3dd8-56bc-4330-b4d5-638c20e1993f' │ 'Silver Forest' │ '6b869d41-6556-4314-b347-cb8f77438374' │
+└─────────┴────────────────────────────────────────┴─────────────────┴────────────────────────────────────────┘
+┌─────────┬────────────────────────────────────────┬─────────────────┬────────────────────────────────────────┬─────────────┐
+│ (index) │ id                                     │ name            │ master_id                              │ description │
+├─────────┼────────────────────────────────────────┼─────────────────┼────────────────────────────────────────┼─────────────┤
+│ 0       │ '3add968e-0215-4964-a3c4-792bb430ac64' │ 'Crystal Road'  │ '6b869d41-6556-4314-b347-cb8f77438374' │ null        │
+│ 1       │ 'bbe0adce-86db-4182-8da1-3d78aa0028d5' │ 'Midnight Keep' │ '6b869d41-6556-4314-b347-cb8f77438374' │ null        │
+│ 2       │ 'dd6a3dd8-56bc-4330-b4d5-638c20e1993f' │ 'Silver Forest' │ '6b869d41-6556-4314-b347-cb8f77438374' │ null        │
+└─────────┴────────────────────────────────────────┴─────────────────┴────────────────────────────────────────┴─────────────┘

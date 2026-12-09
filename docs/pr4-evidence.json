@@ -1,0 +1,93 @@
+{
+  "policies": [
+    {
+      "table_name": "campaign_members",
+      "rls": true,
+      "policyname": "pr4_temp_all",
+      "roles": "anon, authenticated"
+    },
+    {
+      "table_name": "campaigns",
+      "rls": true,
+      "policyname": "pr4_temp_all",
+      "roles": "anon, authenticated"
+    },
+    {
+      "table_name": "characters",
+      "rls": true,
+      "policyname": "pr4_temp_all",
+      "roles": "anon, authenticated"
+    },
+    {
+      "table_name": "profiles",
+      "rls": true,
+      "policyname": "pr4_temp_all",
+      "roles": "anon, authenticated"
+    },
+    {
+      "table_name": "sessions",
+      "rls": true,
+      "policyname": "pr4_temp_all",
+      "roles": "anon, authenticated"
+    }
+  ],
+  "before": [
+    {
+      "id": "3add968e-0215-4964-a3c4-792bb430ac64",
+      "name": "Crystal Road",
+      "master_id": "6b869d41-6556-4314-b347-cb8f77438374"
+    },
+    {
+      "id": "bbe0adce-86db-4182-8da1-3d78aa0028d5",
+      "name": "Midnight Keep",
+      "master_id": "6b869d41-6556-4314-b347-cb8f77438374"
+    },
+    {
+      "id": "dd6a3dd8-56bc-4330-b4d5-638c20e1993f",
+      "name": "Silver Forest",
+      "master_id": "6b869d41-6556-4314-b347-cb8f77438374"
+    }
+  ],
+  "after": [
+    {
+      "id": "3add968e-0215-4964-a3c4-792bb430ac64",
+      "name": "Crystal Road",
+      "master_id": "6b869d41-6556-4314-b347-cb8f77438374",
+      "description": null
+    },
+    {
+      "id": "bbe0adce-86db-4182-8da1-3d78aa0028d5",
+      "name": "Midnight Keep",
+      "master_id": "6b869d41-6556-4314-b347-cb8f77438374",
+      "description": null
+    },
+    {
+      "id": "dd6a3dd8-56bc-4330-b4d5-638c20e1993f",
+      "name": "Silver Forest",
+      "master_id": "6b869d41-6556-4314-b347-cb8f77438374",
+      "description": null
+    }
+  ],
+  "tables": [
+    {
+      "tablename": "campaign_members"
+    },
+    {
+      "tablename": "campaigns"
+    },
+    {
+      "tablename": "characters"
+    },
+    {
+      "tablename": "profiles"
+    },
+    {
+      "tablename": "sessions"
+    }
+  ],
+  "count": [
+    {
+      "count": 0
+    }
+  ]
+}

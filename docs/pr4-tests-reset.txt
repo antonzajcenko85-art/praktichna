@@ -1,0 +1,16 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ai-project@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /workspace/scratch/ffdd5289e692/pr4-repo
+
+ ✓ tests/campaigns.test.ts (4 tests) 5ms
+ ✓ tests/db-campaigns.test.ts (5 tests) 1692ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  20:54:18
+   Duration  2.04s (transform 82ms, setup 0ms, collect 180ms, tests 1.70s, environment 0ms, prepare 127ms)
+
