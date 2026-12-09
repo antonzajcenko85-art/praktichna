@@ -1,0 +1,30 @@
+Applied 20261209205200_create_schema.sql
+Applied 20261209205300_add_campaigns_description.sql
+Applied 20261209210500_access_by_user.sql
+Applied 20261209210600_add_realtime_sessions.sql
+campaign_members | members_delete | DELETE
+campaign_members | members_insert | INSERT
+campaign_members | members_read | SELECT
+campaigns | campaigns_delete | DELETE
+campaigns | campaigns_insert | INSERT
+campaigns | campaigns_read | SELECT
+campaigns | campaigns_update | UPDATE
+characters | characters_delete | DELETE
+characters | characters_insert | INSERT
+characters | characters_read | SELECT
+characters | characters_update | UPDATE
+profiles | profiles_insert | INSERT
+profiles | profiles_read | SELECT
+profiles | profiles_update | UPDATE
+sessions | sessions_delete | DELETE
+sessions | sessions_insert | INSERT
+sessions | sessions_read | SELECT
+sessions | sessions_update | UPDATE
+Policies: 18 | temporary: 0
+[
+  {
+    pubname: 'supabase_realtime',
+    schemaname: 'public',
+    tablename: 'sessions'
+  }
+]

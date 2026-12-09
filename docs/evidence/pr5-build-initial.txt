@@ -1,0 +1,32 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ai-project@0.1.0 build
+> next build
+
+▲ Next.js 16.3.6 (Turbopack)
+✓ Running next.config took 17ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.3s
+  Running TypeScript ...
+  Finished TypeScript in 2.6s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/4) ...
+Error occurred prerendering page "/". Read more: https://nextjs.org/docs/messages/prerender-error
+Error: Немає NEXT_PUBLIC_SUPABASE_URL або NEXT_PUBLIC_SUPABASE_ANON_KEY: перевірте файл .env.local
+    at <unknown> (lib/data/db/client.ts:21:11)
+    at <unknown> (lib/data/db/client.ts:26:1)
+    at <unknown> (lib/server/live.ts:6:15)
+    at j (app/page.tsx:8:46)
+  19 |   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  20 |   if (!url || !key) {
+> 21 |     throw new Error(
+     |           ^
+  22 |       "Немає NEXT_PUBLIC_SUPABASE_URL або NEXT_PUBLIC_SUPABASE_ANON_KEY: перевірте файл .env.local",
+  23 |     );
+  24 |   } {
+  digest: '1417318147'
+}
+Export encountered an error on /page: /, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null
+BUILD_EXIT=1

@@ -1,0 +1,156 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ai-project@0.1.0 test
+> vitest run --run tests/actions-campaigns.test.ts
+
+
+ RUN  v3.2.4 /workspace/scratch/ffdd5289e692/pr5-repo
+
+stdout | tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T1/T2: creation and read-back 201/200
+A create 201, read 200
+
+stdout | tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T2: bypass empty form -> 400
+Direct form submission: 400
+
+stdout | tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T3/T5: B foreign campaign -> 404
+B foreign campaign: 200
+
+stdout | tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T3: direct SQL B returns zero rows
+B direct SELECT rows: 1
+
+ ❯ tests/actions-campaigns.test.ts (9 tests | 5 failed) 3013ms
+   ✓ PR05: real PostgreSQL roles A/B; direct queries > T1/T2: creation and read-back 201/200 4ms
+   ✓ PR05: real PostgreSQL roles A/B; direct queries > T2: bypass empty form -> 400 1ms
+   × PR05: real PostgreSQL roles A/B; direct queries > T3/T5: B foreign campaign -> 404 8ms
+     → expected 200 to be 404 // Object.is equality
+   × PR05: real PostgreSQL roles A/B; direct queries > T3: direct SQL B returns zero rows 4ms
+     → expected [ { …(4) } ] to deeply equal []
+   ✓ PR05: real PostgreSQL roles A/B; direct queries > T2: no actor -> 401 1ms
+   × PR05: real PostgreSQL roles A/B; direct queries > T6: master creates session, foreign user cannot see it 4ms
+     → expected [ { …(4) } ] to deeply equal []
+   ✓ PR05: real PostgreSQL roles A/B; direct queries > T4/T6: member can create character, but not session 4ms
+   × PR05: real PostgreSQL roles A/B; direct queries > T2: direct insert cannot impersonate owner 11ms
+     → promise resolved "{ …(4) }" instead of rejecting
+   × PR05: real PostgreSQL roles A/B; direct queries > anon direct SQL denied 2ms
+     → promise resolved "[ { …(4) }, { …(4) }, { …(4) } ]" instead of rejecting
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T3/T5: B foreign campaign -> 404
+AssertionError: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/actions-campaigns.test.ts:36:167
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T3: direct SQL B returns zero rows
+AssertionError: expected [ { …(4) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "description": null,
++     "id": "c050a451-72ac-411d-8ed9-a66b65d6ad3c",
++     "master_id": "11111111-1111-4111-8111-111111111111",
++     "name": "A campaign",
++   },
++ ]
+
+ ❯ tests/actions-campaigns.test.ts:37:173
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T6: master creates session, foreign user cannot see it
+AssertionError: expected [ { …(4) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "campaign_id": "c050a451-72ac-411d-8ed9-a66b65d6ad3c",
++     "id": "804fcb9d-bcf8-4df8-9010-00ec450a68b8",
++     "notes": "Notes",
++     "title": "Session",
++   },
++ ]
+
+ ❯ tests/actions-campaigns.test.ts:39:249
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > T2: direct insert cannot impersonate owner
+AssertionError: promise resolved "{ …(4) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "description": null,
++   "id": "f6894f42-02b2-4afa-bb14-d4773eb91a46",
++   "master_id": "11111111-1111-4111-8111-111111111111",
++   "name": "forged",
+  }
+
+ ❯ tests/actions-campaigns.test.ts:41:145
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/actions-campaigns.test.ts > PR05: real PostgreSQL roles A/B; direct queries > anon direct SQL denied
+AssertionError: promise resolved "[ { …(4) }, { …(4) }, { …(4) } ]" instead of rejecting
+
+- Expected: 
+Error {
+  "message": "rejected promise",
+}
+
++ Received: 
+[
+  {
+    "description": null,
+    "id": "c050a451-72ac-411d-8ed9-a66b65d6ad3c",
+    "master_id": "11111111-1111-4111-8111-111111111111",
+    "name": "A campaign",
+  },
+  {
+    "description": null,
+    "id": "e8585cd3-9394-46b1-9d85-03d97f9d738e",
+    "master_id": "11111111-1111-4111-8111-111111111111",
+    "name": "New campaign",
+  },
+  {
+    "description": null,
+    "id": "f6894f42-02b2-4afa-bb14-d4773eb91a46",
+    "master_id": "11111111-1111-4111-8111-111111111111",
+    "name": "forged",
+  },
+]
+
+ ❯ tests/actions-campaigns.test.ts:42:90
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 4 passed (9)
+   Start at  21:04:46
+   Duration  3.46s (transform 58ms, setup 0ms, collect 91ms, tests 3.01s, environment 0ms, prepare 77ms)
+
+BEFORE_EXIT=1
